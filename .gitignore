@@ -1,0 +1,16 @@
+node_modules/
+.project_id
+.github_repo
+.env
+.env.*
+
+# Never publish chat uploads or agent QA captures
+attachments/
+screenshots/**
+!screenshots/.gitkeep
+
+# Local / platform internals not part of the app
+.vercel/
+.grok/status
+*.log
+/tmp/
