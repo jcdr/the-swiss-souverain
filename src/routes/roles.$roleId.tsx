@@ -145,7 +145,7 @@ function RoleDetailPage() {
       </Card>
 
       <section className="space-y-2">
-        <h2 className="font-display text-2xl font-semibold">Precision scenarios</h2>
+        <h2 className="font-display text-2xl font-semibold">Scenarios</h2>
         <p className="font-ui text-base max-w-2xl leading-relaxed">
           Answers follow constitutional procedure, not party preference. Wrong
           options often import US, French, or Westminster assumptions.

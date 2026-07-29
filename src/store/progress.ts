@@ -23,15 +23,12 @@ type LoopRecord = {
 };
 
 type ProgressState = {
-  onboarded: boolean;
-  displayName: string;
   completedVotes: Record<string, VoteRecord>;
   completedScenarios: Record<string, ScenarioRecord>;
   completedTools: string[];
   completedCases: string[];
   completedLoopSteps: Record<string, LoopRecord>;
   unlockedRoles: RoleId[];
-  setOnboarded: (name: string) => void;
   recordVote: (voteId: string, choice: VoteOption, historicalPassed: boolean) => void;
   recordScenario: (scenarioId: string, choiceId: string, correct: boolean) => void;
   recordLoopStep: (stepId: string, choiceId: string, accurate: boolean) => void;
@@ -59,7 +56,6 @@ function computeUnlocks(state: {
   const systemStudied = state.completedTools.includes("system-map");
   const loopDone = loopCount >= LOOP_STEPS.length;
 
-  // Parliament: institutions map + 1 subject vote OR 2 loop steps involving parliament/citizen
   if ((systemStudied && voteCount >= 1) || (voteCount >= 2 && toolCount >= 1) || loopCount >= 2) {
     unlocked.push("parliament");
   }
@@ -110,22 +106,12 @@ function withUnlocks<T extends Record<string, unknown>>(
 export const useProgress = create<ProgressState>()(
   persist(
     (set, get) => ({
-      onboarded: false,
-      displayName: "",
       completedVotes: {},
       completedScenarios: {},
       completedTools: [],
       completedCases: [],
       completedLoopSteps: {},
       unlockedRoles: initialUnlocks,
-
-      setOnboarded: (name) => {
-        set({
-          onboarded: true,
-          displayName: name.trim() || "Citizen",
-          unlockedRoles: ["citizen"],
-        });
-      },
 
       recordVote: (voteId, choice, historicalPassed) => {
         const matchedHistory =
@@ -211,8 +197,6 @@ export const useProgress = create<ProgressState>()(
 
       reset: () => {
         set({
-          onboarded: false,
-          displayName: "",
           completedVotes: {},
           completedScenarios: {},
           completedTools: [],
@@ -222,7 +206,7 @@ export const useProgress = create<ProgressState>()(
         });
       },
     }),
-    { name: "souverain-progress-v2" },
+    { name: "souverain-progress-v3" },
   ),
 );
 
@@ -239,7 +223,8 @@ export function progressPercent(state: {
     Math.min(Object.keys(state.completedScenarios).length, 6) / 6;
   const tools = Math.min(state.completedTools.length, 5) / 5;
   const cases = Math.min(state.completedCases.length, 6) / 6;
-  const loop = Math.min(Object.keys(state.completedLoopSteps).length, LOOP_STEPS.length) /
+  const loop =
+    Math.min(Object.keys(state.completedLoopSteps).length, LOOP_STEPS.length) /
     LOOP_STEPS.length;
   const roles = Math.max(state.unlockedRoles.length, 1) / 5;
   return Math.round(((votes + scenarios + tools + cases + loop + roles) / 6) * 100);

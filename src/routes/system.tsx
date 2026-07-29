@@ -29,7 +29,7 @@ function SystemPage() {
         <p className="font-ui text-lg leading-relaxed">
           Most confusion about Swiss politics comes from importing another country’s
           map: a popular president, a prime minister who falls with every defeat, or
-          calling every ballot an “election”. This page is pedantic on purpose.
+          calling every ballot an “election”. This page states chooser and system for each office.
         </p>
       </header>
 

@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Souverain
               </span>
               <span className="hidden sm:block text-sm font-ui text-fg leading-none">
-                Swiss democracy, pedantic edition
+                Swiss democracy, as a citizen
               </span>
             </span>
           </Link>
@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="border-b border-border bg-warn-soft">
         <p className="mx-auto max-w-6xl px-3 py-1.5 text-center font-ui text-sm text-warn leading-snug sm:px-4 font-medium">
           Independent educational simulation — not an official Swiss Confederation
-          service. Prefer precise constitutional categories over slogans.
+          service.
         </p>
       </div>
 
@@ -160,10 +160,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border bg-bg-elevated">
         <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-4">
           <p className="font-ui text-sm text-fg max-w-xl leading-relaxed">
-            Souverain teaches who elects whom, majority rules for each instrument,
-            and the direct-democratic loop on the same subject. Not legal advice.
+            Souverain helps you learn who elects whom, majority rules for each
+            instrument, and the direct-democratic loop on one subject. Not legal
+            advice.
           </p>
-          <p className="font-ui text-sm text-fg font-medium">For study only</p>
+          <p className="font-ui text-sm text-fg font-medium">Educational only</p>
         </div>
       </footer>
     </div>
